@@ -1,0 +1,16 @@
+{
+  "name": "SmartFarm AI",
+  "description": "Agentic AI Powered Intelligent Farming Assistant",
+  "version": "1.0.0",
+  "author": "Sisira TS",
+  "domain": "Agriculture",
+  "technologies": [
+    "IBM Granite",
+    "IBM watsonx.ai",
+    "LangFlow",
+    "FastAPI",
+    "React",
+    "RAG",
+    "ChromaDB"
+  ]
+}

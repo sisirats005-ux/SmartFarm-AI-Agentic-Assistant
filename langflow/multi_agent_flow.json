@@ -1,0 +1,83 @@
+{
+  "name": "SmartFarm AI - Multi-Agent Farming Advisor",
+  "description": "Visual orchestration flow for Crop, Weather, Pest, Fertilizer, Scheme RAG, Market, and Supervisor agents using watsonx Granite-3.0.",
+  "nodes": [
+    {
+      "id": "supervisor_agent_0",
+      "type": "customComponent",
+      "data": {
+        "name": "Supervisor Farm Planning Agent",
+        "system_prompt": "You are the SmartFarm AI Supervisor Agent. Consolidate results from Crop, Weather, Pest, Fertilizer, and Market agents into a unified, high-value Farm Plan.",
+        "model_id": "ibm/granite-3-0-8b-instruct",
+        "temperature": 0.3
+      }
+    },
+    {
+      "id": "crop_advisory_agent_1",
+      "type": "customComponent",
+      "data": {
+        "name": "Crop Advisory Agent",
+        "system_prompt": "Recommend crops based on Soil parameters (N, P, K, pH) and seasonal conditions. Outputs top 3 crop recommendations.",
+        "model_id": "ibm/granite-3-0-8b-instruct",
+        "temperature": 0.2
+      }
+    },
+    {
+      "id": "weather_irrigation_agent_2",
+      "type": "customComponent",
+      "data": {
+        "name": "Weather & Irrigation Agent",
+        "system_prompt": "Calculates daily irrigation scheduling using Penman-Monteith methodology and OpenWeather forecast records.",
+        "model_id": "ibm/granite-3-0-8b-instruct",
+        "temperature": 0.1
+      }
+    },
+    {
+      "id": "pest_disease_agent_3",
+      "type": "customComponent",
+      "data": {
+        "name": "Pest & Disease Detection Agent",
+        "system_prompt": "Diagnose crop leaf health based on HSV color metrics and contour anomalies detected by OpenCV camera feed.",
+        "model_id": "ibm/granite-3-0-8b-instruct",
+        "temperature": 0.2
+      }
+    },
+    {
+      "id": "fertilizer_recommendation_agent_4",
+      "type": "customComponent",
+      "data": {
+        "name": "Fertilizer Agent",
+        "system_prompt": "Computes soil nutrient NPK deficit thresholds and delivers a 3-stage chemical and organic fertilizing layout.",
+        "model_id": "ibm/granite-3-0-8b-instruct",
+        "temperature": 0.15
+      }
+    },
+    {
+      "id": "gov_scheme_rag_agent_5",
+      "type": "customComponent",
+      "data": {
+        "name": "Government Scheme RAG Agent",
+        "system_prompt": "Performs dense vector retrieval matching farmer location, land boundaries, and crops to subsidies and financial grant documents.",
+        "model_id": "ibm/granite-3-0-20b-multilingual-instruct",
+        "temperature": 0.2
+      }
+    },
+    {
+      "id": "market_intelligence_agent_6",
+      "type": "customComponent",
+      "data": {
+        "name": "Market Intelligence Agent",
+        "system_prompt": "Analyzes wholesale mandi price feeds and historical trend indices. Outputs 30-day crop price predictions.",
+        "model_id": "ibm/granite-3-0-8b-instruct",
+        "temperature": 0.3
+      }
+    }
+  ],
+  "edges": [
+    { "source": "crop_advisory_agent_1", "target": "supervisor_agent_0" },
+    { "source": "weather_irrigation_agent_2", "target": "supervisor_agent_0" },
+    { "source": "pest_disease_agent_3", "target": "supervisor_agent_0" },
+    { "source": "fertilizer_recommendation_agent_4", "target": "supervisor_agent_0" },
+    { "source": "market_intelligence_agent_6", "target": "supervisor_agent_0" }
+  ]
+}
