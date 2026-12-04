@@ -1,166 +1,101 @@
-# SmartFarm AI – Intelligent Farming Advisor
+# SmartFarm AI Agentic Assistant
 
-SmartFarm AI is an AI-powered smart farming platform that helps farmers make informed agricultural decisions using IBM watsonx.ai, IBM Granite models, LangFlow, Retrieval-Augmented Generation (RAG), and modern web technologies.
+AI-powered farming assistant: crop guidance, weather insights and an agentic chat helper in one place.
 
-The platform provides personalized crop recommendations, weather insights, pest and disease diagnosis, market intelligence, and government scheme assistance through an intelligent multi-agent architecture.
+[Live Demo](https://smartfarm-ai-agentic-assistant.vercel.app/)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.11-009688?logo=fastapi&logoColor=white)
+![IBM watsonx](https://img.shields.io/badge/IBM-watsonx.ai-052FAD)
 
----
 
-# Features
 
-- AI-powered crop recommendations
-- Weather forecasting and irrigation planning
-- Pest and disease detection from crop images
-- Government schemes recommendation using RAG
-- Market price analysis and insights
-- Farm planning and advisory dashboard
-- Multi-agent workflow using LangFlow
-- Modern responsive React dashboard
+The backend runs on a free tier, so the first load may take up to a minute after a period of inactivity.
 
----
+## Overview
 
-# Technology Stack
+SmartFarm AI helps farmers get quick, practical answers. Register an account, ask questions, and the assistant combines retrieval over a farming knowledge base with live weather data and IBM watsonx.ai responses.
 
-### AI & Machine Learning
-- IBM watsonx.ai
-- IBM Granite 4.0 8B Instruct
-- LangFlow
-- Retrieval-Augmented Generation (RAG)
-- ChromaDB
+## Screenshots
+
+Add screenshots to a `screenshots/` folder and link them here.
+
+## Features
+
+- User accounts with secure password hashing and token-based login
+- Agentic AI assistant for farming questions
+- Retrieval over a built-in farming knowledge base
+- Weather data through OpenWeather
+- Demo mode with mock responses when API keys are not set
+- Responsive React interface
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, Axios |
+| Backend | Python, FastAPI, Uvicorn |
+| AI | IBM watsonx.ai (with mock fallback) |
+| Database | SQLite |
+| Deployment | Vercel (frontend), Render (backend) |
+
+## Run locally
+
+Requires Python 3.11 and Node.js 18+.
 
 ### Backend
-- FastAPI
-- Python
-- SQLAlchemy
-
-### Frontend
-- React
-- Vite
-- Tailwind CSS
-
-### Database
-- SQLite
-- ChromaDB (Vector Database)
-
----
-
-# Project Structure
-
-```text
-smartfarm-ai/
-├── backend/
-├── frontend/
-├── deploy/
-├── langflow/
-├── app.json
-├── README.md
-├── project.pptx
-└── ps.pdf
-```
-
----
-
-# AI Agents
-
-The platform uses multiple specialized AI agents:
-
-- Crop Advisory Agent
-- Weather & Irrigation Agent
-- Pest & Disease Detection Agent
-- Market Intelligence Agent
-- Government Schemes Agent
-- Farm Planning Agent
-
-These agents collaborate through LangFlow to generate personalized recommendations for farmers.
-
----
-
-# Running the Project
-
-## Backend
 
 ```bash
-cd backend
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# Linux / macOS
-source venv/bin/activate
-
+git clone https://github.com/sisirats005-ux/SmartFarm-AI-Agentic-Assistant.git
+cd SmartFarm-AI-Agentic-Assistant/backend
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
 uvicorn app.main:app --reload
 ```
 
-Backend URL
+API docs: http://127.0.0.1:8000/docs
 
-```
-http://localhost:8000
-```
-
-API Documentation
-
-```
-http://localhost:8000/docs
-```
-
----
-
-## Frontend
+### Frontend
 
 ```bash
 cd frontend
-
 npm install
-
 npm run dev
 ```
 
-Frontend URL
+Open http://localhost:3000
+
+## Environment variables
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `SECRET_KEY` | Backend | Required. Use a long random value |
+| `WATSONX_API_KEY`, `WATSONX_PROJECT_ID` | Backend | Optional. Enable watsonx.ai responses |
+| `OPENWEATHER_API_KEY` | Backend | Optional. Enable live weather |
+| `VITE_API_BASE_URL` | Frontend | Backend URL ending in `/api/v1` |
+
+Without the optional keys, the app falls back to mock responses.
+
+## Deployment
+
+- **Backend (Render):** root directory `backend`, build `pip install -r requirements.txt`, start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, with `PYTHON_VERSION=3.11.9`
+- **Frontend (Vercel):** root directory `frontend`, Vite preset, with `VITE_API_BASE_URL` set to the Render URL plus `/api/v1`
+
+## Project structure
 
 ```
-http://localhost:3000
+├── backend/     # FastAPI app, routes, AI and retrieval logic
+├── frontend/    # React + Vite interface
+├── deploy/      # Deployment configuration
+└── langflow/    # Flow definitions
 ```
 
----
+## Notes
 
-# Project Workflow
+- On the free tier, SQLite data resets when the backend restarts.
+- AI responses are guidance and do not replace advice from an agricultural expert.
 
-```
-Farmer
-     │
-     ▼
-React Frontend
-     │
-     ▼
-FastAPI Backend
-     │
-     ▼
-LangFlow Multi-Agent System
-     │
-     ▼
-IBM watsonx.ai + Granite 4.0
-     │
-     ▼
-RAG + ChromaDB
-     │
-     ▼
-Weather API • Market Data • Government Schemes
-     │
-     ▼
-Personalized Smart Farming Recommendations
-```
+## Author
 
----
-
-# Future Enhancements
-
-- IoT sensor integration
-- Drone-based crop monitoring
-- Wearable and smart farming device integration
-- Predictive analytics for crop yield
-
----
-
+Sisira TS, AI & ML Engineering student, Kerala, India
+[GitHub](https://github.com/sisirats005-ux) · [LinkedIn](https://www.linkedin.com/in/sisirats/)
