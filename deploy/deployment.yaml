@@ -24,7 +24,10 @@ spec:
         - name: DATABASE_URL
           value: "sqlite:///./data/smartfarm.db"
         - name: SECRET_KEY
-          value: "SUPER_SECRET_PRODUCTION_KEY_2026_REPLACE_ME"
+          valueFrom:
+            secretKeyRef:
+              name: smartfarm-secrets
+              key: secret-key
         - name: WATSONX_PROJECT_ID
           valueFrom:
             secretKeyRef:
